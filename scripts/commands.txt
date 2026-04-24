@@ -1,0 +1,18 @@
+# SF-INT Commands for BMv2 Switches
+# These commands configure the switches for IPv4 forwarding
+
+# Switch s1 commands
+# Add forwarding rules for h1 (10.0.0.1) to h2 (10.0.0.2) via s2
+table_add ipv4_lpm forward 10.0.0.2/32 => 1  # Port 1 to s2
+table_add ipv4_lpm forward 10.0.0.1/32 => 0  # Port 0 to h1
+
+# Switch s2 commands
+table_add ipv4_lpm forward 10.0.0.2/32 => 1  # Port 1 to s3
+table_add ipv4_lpm forward 10.0.0.1/32 => 0  # Port 0 to s1
+
+# Switch s3 commands
+table_add ipv4_lpm forward 10.0.0.1/32 => 1  # Port 1 to s2
+table_add ipv4_lpm forward 10.0.0.2/32 => 0  # Port 0 to h2
+
+# Note: These are example commands. In a real setup, you would use
+# the BMv2 CLI or a controller to apply these rules to each switch.
